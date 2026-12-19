@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QARAR team hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FACC15">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<div id="gate" class="gate" hidden>
+  <div class="card gate-card">
+    <div class="coin" aria-hidden="true"></div>
+    <h2>QARAR team hub</h2>
+    <p>Sign in with your team email and password.</p>
+    <form id="loginForm" class="gate-form">
+      <label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" required>
+      <label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required>
+      <div class="row"><button class="btn yellow" type="submit">Sign in</button><button id="forgot" class="link" type="button">Forgot password?</button></div>
+    </form>
+    <div id="demoPick" class="row" hidden><select id="demoWho" aria-label="Demo user"></select><button id="demoGo" class="btn yellow" type="button">Enter demo</button></div>
+    <p id="gateMsg" class="hint"></p>
+    <button id="signOut" class="btn small" type="button" hidden>Sign out</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <div class="coin" aria-hidden="true"></div>
+    <div><h1>QARAR</h1><p>Think • Choose • Learn</p></div>
+  </div>
+  <div class="row"><button id="installBtn" class="btn" type="button" hidden>Install app</button><button id="whoBtn" class="btn yellow who-btn" type="button" hidden>Profile</button><button id="signOut2" class="btn" type="button">Sign out</button></div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+<p id="online" class="online" aria-live="polite"></p>
+
+<nav id="nav" class="nav" aria-label="Sections"></nav>
+
+<main>
+<!-- MAIN -->
+<section id="tab-main" class="tab">
+  <div class="card hero">
+    <span class="chip yellow">CAPSTONE PROJECT • WE SCHOOL • AY 2026–2027</span>
+    <h2>QARAR: a game where children practise everyday decisions</h2>
+    <p>Children get a real-life situation, think about it, choose A, B or C, see what happens next and learn why. They practise safely, so real choices feel less scary.</p>
+    <div class="trio">
+      <div><b>Purpose</b><span>Safe practice for everyday decisions.</span></div>
+      <div><b>Vision</b><span>Confident, independent children.</span></div>
+      <div><b>Approach</b><span>A 3D story game in Unity with missions, situations and choices.</span></div>
+    </div>
+    <div class="stations">
+      <span>Mission</span><i>→</i><span>Situation</span><i>→</i><span>Choice</span><i>→</i><span>Result</span><i>→</i><span>Learn</span>
+    </div>
+  </div>
+
+  <div class="sec-head"><h3>Where we are</h3><p>Add what we are working on and move it between the four states.</p></div>
+  <form id="pForm" class="card form row">
+    <input id="pTitle" placeholder="What are we working on?" required maxlength="120">
+    <input id="pDesc" placeholder="Short detail (optional)" maxlength="300">
+    <button class="btn yellow" type="submit">Add</button>
+  </form>
+  <div id="pBoard" class="board4"></div>
+
+  <div class="sec-head"><h3>Summary</h3><p>Each box links to its full page.</p></div>
+  <div id="summary" class="summary"></div>
+</section>
+
+<!-- TASKS -->
+<section id="tab-tasks" class="tab" hidden>
+  <div class="sec-head"><h3>Tasks</h3><p>Who does what, and by when.</p></div>
+  <form id="tForm" class="card form row">
+    <input id="tTitle" placeholder="Task" required maxlength="140">
+    <select id="tWho" aria-label="Assigned to"></select>
+    <input id="tDue" type="date" aria-label="Due date">
+    <button class="btn yellow" type="submit">Add task</button>
+  </form>
+  <div class="filters"><label for="tFilter">Show</label><select id="tFilter"></select></div>
+  <div id="tBoard" class="board3"></div>
+</section>
+
+<!-- DECISIONS -->
+<section id="tab-decisions" class="tab" hidden>
+  <div class="sec-head"><h3>Decisions</h3><p>What we decided and why, so nobody has to ask twice.</p></div>
+  <form id="dForm" class="card form">
+    <input id="dTitle" placeholder="We decided..." required maxlength="160">
+    <textarea id="dWhy" rows="2" placeholder="Why?" maxlength="600"></textarea>
+    <button class="btn yellow" type="submit">Save decision</button>
+  </form>
+  <div id="dList" class="list"></div>
+</section>
+
+<!-- PROBLEMS -->
+<section id="tab-problems" class="tab" hidden>
+  <div class="sec-head"><h3>Problems</h3><p>Anything blocking us. A note typed as Problem also shows up here.</p></div>
+  <form id="prForm" class="card form">
+    <input id="prTitle" placeholder="What is the problem?" required maxlength="140">
+    <textarea id="prText" rows="2" placeholder="Details" maxlength="800"></textarea>
+    <div class="row"><select id="prSev" aria-label="Severity"><option>Low</option><option selected>Medium</option><option>High</option></select>
+    <button class="btn yellow" type="submit">Add problem</button></div>
+  </form>
+  <div id="prList" class="list"></div>
+</section>
+
+<!-- NOTES -->
+<section id="tab-notes" class="tab" hidden>
+  <div class="sec-head"><h3>Notes</h3><p>Write anything. Choose the type Problem to send it to the Problems page.</p></div>
+  <form id="nForm" class="card form">
+    <input id="nTitle" placeholder="Title" required maxlength="140">
+    <textarea id="nText" rows="3" placeholder="Write your note..." maxlength="2000"></textarea>
+    <div class="row"><select id="nType" aria-label="Type"></select><button class="btn yellow" type="submit">Add note</button></div>
+  </form>
+  <div class="row filters"><div id="nFilters" class="chips"></div><input id="nSearch" placeholder="Search notes" aria-label="Search notes"></div>
+  <div id="nList" class="grid2"></div>
+</section>
+
+<!-- PDFS -->
+<section id="tab-pdfs" class="tab" hidden>
+  <div class="sec-head"><h3>PDFs</h3><p>Reports, slides and research. Add a link to the file (Google Drive, GitHub, ...).</p></div>
+  <div class="card form">
+    <form id="pdfForm" class="row">
+      <input id="pdfTitle" placeholder="Title" required maxlength="120">
+      <input id="pdfUrl" type="url" placeholder="https://... (Drive, GitHub, etc.)" required>
+      <button class="btn yellow" type="submit">Add link</button>
+    </form>
+    <p id="pdfMsg" class="hint"></p>
+  </div>
+  <div id="pdfList" class="grid2"></div>
+</section>
+
+<!-- TEAM -->
+<section id="tab-team" class="tab" hidden>
+  <div class="sec-head"><h3>Team</h3><p>Everyone's profile. Edit your own card.</p></div>
+  <div id="teamGrid" class="grid3"></div>
+</section>
+
+<!-- CHAT -->
+<section id="tab-chat" class="tab" hidden>
+  <div class="sec-head"><h3>Chat</h3><p>Team chat, or a private chat with one person.</p></div>
+  <div class="chat card">
+    <div id="rooms" class="rooms"></div>
+    <div class="pane">
+      <div id="roomTitle" class="room-title"></div>
+      <div id="msgs" class="msgs" aria-live="polite"></div>
+      <form id="chatForm" class="send">
+        <textarea id="chatText" rows="1" placeholder="Write a message" maxlength="1000"></textarea>
+        <button class="btn yellow" type="submit">Send</button>
+      </form>
+      <p class="hint">Stored in the shared page data. The page owner can technically see it, so keep secrets out.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="dConfirm"><form method="dialog" class="dlg"><p id="confirmMsg"></p><div class="row end"><button class="btn" value="no">Cancel</button><button class="btn red" value="yes">Delete</button></div></form></dialog>
+
+<dialog id="dComment"><form id="commentForm" class="dlg"><h4>Supervisor comment</h4><p id="commentOn" class="hint"></p><textarea id="commentText" rows="4" required maxlength="800"></textarea><div class="row end"><button class="btn" type="button" id="commentCancel">Cancel</button><button class="btn yellow" type="submit">Post comment</button></div></form></dialog>
+
+<dialog id="dProfile"><form id="profileForm" class="dlg"><h4>My profile</h4>
+  <div class="row"><div id="pfPreview"></div><div><label for="pfPhoto">Profile photo</label><input id="pfPhoto" type="file" accept="image/*"><button id="pfRemove" class="link" type="button">Remove photo</button></div></div>
+  <label for="pfBio">About me</label><textarea id="pfBio" rows="2" maxlength="300" placeholder="A line or two about you, for example what you enjoy and what you are good at"></textarea>
+  <label for="pfSkills">My skills (separate with commas)</label><input id="pfSkills" maxlength="160" placeholder="For example: research, AI tools, writing">
+  <label for="pfFocus">I am working on</label><input id="pfFocus" maxlength="160" placeholder="For example: 3D props for the park">
+  <label for="pfStatus">Status</label><select id="pfStatus"><option>Available</option><option>Busy</option><option>Away</option></select>
+  <div class="row end"><button class="btn" type="button" id="profileCancel">Cancel</button><button class="btn yellow" type="submit">Save</button></div></form></dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

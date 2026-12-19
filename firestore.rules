@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Put the same emails as in config.js. Only these accounts can read or write anything.
+    function isTeam() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'ehabessam5525@gmail.com',
+          'jalel77194@diycharm.com',
+          'neyipag595@diycharm.com',
+          'xojehi3712@datingbomb.com',
+          'kinoja2374@diycharm.com',
+          'tacoy58771@datingbomb.com'
+        ];
+    }
+    function isSupervisor() {
+      return isTeam() && request.auth.token.email == 'tacoy58771@datingbomb.com';
+    }
+
+    // Only the supervisor can write comments. Everyone on the team can read them.
+    match /comments/{id} {
+      allow read: if isTeam();
+      allow write: if isSupervisor();
+    }
+    // Each person edits only their own profile.
+    match /members/{uid} {
+      allow read: if isTeam();
+      allow write: if isTeam() && request.auth.uid == uid;
+    }
+    // Online status and "seen" markers: each person writes only their own document.
+    match /presence/{uid} {
+      allow read: if isTeam();
+      allow write: if isTeam() && request.auth.uid == uid;
+    }
+    match /reads/{uid} {
+      allow read: if isTeam();
+      allow write: if isTeam() && request.auth.uid == uid;
+    }
+    match /progress/{id}  { allow read, write: if isTeam(); }
+    match /tasks/{id}     { allow read, write: if isTeam(); }
+    match /decisions/{id} { allow read, write: if isTeam(); }
+    match /notes/{id}     { allow read, write: if isTeam(); }
+    match /pdfs/{id}      { allow read, write: if isTeam(); }
+    match /chat/{id}      { allow read, write: if isTeam(); }
+  }
+}
